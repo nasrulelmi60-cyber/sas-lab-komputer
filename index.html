@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Ujian Lab Komputer TP 2026/2027 - SMP Negeri 2 Kualasimpang</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050816',
+                            900: '#0B1124',
+                            800: '#131C3A',
+                        },
+                        indigoRoyal: {
+                            950: '#1E1B4B',
+                            900: '#312E81',
+                            800: '#3730A3',
+                        },
+                        gold: {
+                            300: '#FDE68A',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 8s ease-in-out infinite',
+                        'float-delayed': 'floatSlow 10s ease-in-out 3s infinite',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-18px) rotate(5deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS: 3D Tilt, Glassmorphism & Glow -->
+    <style>
+        body {
+            background-color: #050816;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 12%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 22%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 50% 90%, rgba(49, 46, 129, 0.45) 0%, transparent 50%);
+            background-attachment: fixed;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bg-grid-subtle {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        .glass-panel {
+            background: linear-gradient(155deg, rgba(22, 31, 61, 0.62), rgba(5, 8, 22, 0.88));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                0 22px 45px -15px rgba(0, 0, 0, 0.78),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .tilt-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .tilt-card:hover {
+            border-color: rgba(34, 211, 238, 0.5);
+            box-shadow:
+                0 28px 55px -12px rgba(0, 0, 0, 0.88),
+                0 0 28px -4px rgba(34, 211, 238, 0.22),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+        }
+
+        .icon-3d-badge {
+            box-shadow:
+                0 12px 24px -6px rgba(0, 0, 0, 0.65),
+                inset 0 2px 3px rgba(255, 255, 255, 0.45),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .view-transition {
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .view-hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px);
+        }
+
+        .view-visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050816;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22D3EE;
+        }
+    </style>
+</head>
+<body class="bg-grid-subtle min-h-screen flex flex-col justify-between antialiased selection:bg-cyan-400 selection:text-navy-950">
+
+    <!-- Dekorasi Latar Belakang Ambient -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-cyan-500/20 blur-[110px] animate-float-slow"></div>
+        <div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-gold-500/15 blur-[110px] animate-float-delayed"></div>
+    </div>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-navy-950/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            
+            <!-- Brand & Identitas Resmi Sekolah + Lab Komputer -->
+            <button onclick="navigateHome()" class="flex items-center gap-3.5 text-left group focus:outline-none min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-300 via-cyan-500 to-indigoRoyal-800 p-[1.5px] icon-3d-badge shrink-0 group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/25 to-gold-500/20"></div>
+                        <i class="fa-solid fa-desktop text-cyan-300 text-lg relative z-10"></i>
+                    </div>
+                </div>
+                <div class="min-w-0">
+                    <span class="font-display font-extrabold text-sm sm:text-lg tracking-wide text-white group-hover:text-cyan-300 transition-colors block truncate">
+                        SMP NEGERI 2 KUALASIMPANG
+                    </span>
+                    <span class="text-[11px] sm:text-xs text-cyan-300 font-semibold block truncate">
+                        Ruang Lab Komputer • Ujian Semester Ganjil TP 2026/2027
+                    </span>
+                </div>
+            </button>
+
+            <!-- Status Sesi Serentak & Jam Live -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-900/90 border border-white/10 text-xs font-mono text-slate-200">
+                    <i class="fa-regular fa-clock text-cyan-400"></i>
+                    <span id="nav-live-clock">00:00:00 WIB</span>
+                </div>
+
+                <div class="px-3 sm:px-3.5 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center gap-2 shadow-inner">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    <span class="text-[10px] sm:text-xs font-bold text-cyan-300 tracking-wide">
+                        Lab Komputer • 08.00 – 09.00 WIB
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="relative z-10 flex-grow">
+
+        <!-- ===============================================================
+             HALAMAN 1: BERANDA UTAMA LAB KOMPUTER (3D CLASS SELECTOR)
+             =============================================================== -->
+        <section id="view-home" class="view-transition view-visible max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
+
+            <!-- Hero Header -->
+            <div class="text-center max-w-4xl mx-auto mb-10 sm:mb-14">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-xs font-semibold mb-5 backdrop-blur-md">
+                    <span class="px-2 py-0.5 rounded-full bg-cyan-400 text-navy-950 font-extrabold text-[10px] uppercase tracking-wider">Lab Komputer</span>
+                    <span>Sesi Serentak Kelas VII, VIII & IX • Pukul 08.00 – 09.00 WIB</span>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-3">
+                    SMP NEGERI 2 KUALASIMPANG
+                </h1>
+
+                <p class="font-display text-lg sm:text-2xl font-bold bg-gradient-to-r from-cyan-300 via-gold-300 to-amber-400 bg-clip-text text-transparent mb-4">
+                    Portal Ujian Lab Komputer • Semester Ganjil TP 2026/2027
+                </p>
+
+                <p class="text-xs sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed mb-7">
+                    Khusus peserta ujian di <strong>Ruang Lab Komputer</strong>. Pelaksanaan ujian untuk seluruh jenjang <strong>Kelas VII, VIII, dan IX</strong> dilaksanakan serentak setiap hari ujian pada pukul <strong>08.00 – 09.00 WIB</strong>.
+                </p>
+
+                <!-- Jam Digital WIB Real-Time & Countdown Ujian Pertama -->
+                <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="glass-panel rounded-2xl p-4 flex items-center justify-between border border-white/10">
+                        <div class="text-left">
+                            <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400 block">Waktu Server Lab (WIB)</span>
+                            <span id="home-live-clock" class="font-mono text-lg sm:text-xl font-extrabold text-white mt-0.5 block">
+                                00:00:00 WIB
+                            </span>
+                            <span id="home-live-date" class="text-[11px] text-slate-400 block mt-0.5">Memuat tanggal...</span>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shrink-0">
+                            <i class="fa-regular fa-clock text-lg"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-4 flex items-center justify-between border border-gold-400/30">
+                        <div class="text-left">
+                            <span class="text-[11px] uppercase tracking-wider font-bold text-gold-300 block">Menuju Pembukaan Sesi Lab</span>
+                            <span id="home-countdown" class="font-mono text-lg sm:text-xl font-extrabold text-gold-400 mt-0.5 block">
+                                00h 00j 00m 00d
+                            </span>
+                            <span class="text-[11px] text-slate-300 block mt-0.5">Selasa, 1 Des 2026 • 08.00 WIB</span>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-gold-500/15 border border-gold-400/30 flex items-center justify-center text-gold-400 shrink-0">
+                            <i class="fa-solid fa-hourglass-half text-lg animate-pulse"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 KARTU PEMILIHAN JENJANG KELAS (SEMUA SERENTAK 08.00 - 09.00 WIB) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+
+                <!-- KARTU KELAS VII (Lab Komputer • 08.00 - 09.00 WIB • 11 Mapel) -->
+                <div onclick="openGradeView('VII')" class="tilt-card glass-panel rounded-3xl p-6 sm:p-8 cursor-pointer group relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-cyan-500/15 blur-2xl group-hover:bg-cyan-400/25 transition-all"></div>
+
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 p-[1.5px] icon-3d-badge group-hover:scale-110 transition-transform">
+                                <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center">
+                                    <span class="font-display font-extrabold text-2xl text-cyan-300">VII</span>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                                Lab Komputer
+                            </span>
+                        </div>
+
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2 group-hover:text-cyan-300 transition-colors">
+                            Kelas VII
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed">
+                            Sesi Serentak Lab • 08.00 – 09.00 WIB • 11 Mata Pelajaran Terjadwal
+                        </p>
+
+                        <div class="p-3.5 rounded-2xl bg-navy-950/75 border border-white/10 space-y-2 mb-6 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Waktu Ujian</span>
+                                <span class="font-mono font-bold text-cyan-300">08.00 – 09.00 WIB</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Mata Pelajaran</span>
+                                <span class="font-bold text-white">11 Mapel Terjadwal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-navy-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 transition-all">
+                        <span>Buka Mapel Kelas VII</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- KARTU KELAS VIII (Lab Komputer • 08.00 - 09.00 WIB • 11 Mapel) -->
+                <div onclick="openGradeView('VIII')" class="tilt-card glass-panel rounded-3xl p-6 sm:p-8 cursor-pointer group relative overflow-hidden flex flex-col justify-between border-gold-400/30">
+                    <div class="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-gold-500/15 blur-2xl group-hover:bg-gold-400/25 transition-all"></div>
+
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-300 via-gold-500 to-amber-700 p-[1.5px] icon-3d-badge group-hover:scale-110 transition-transform">
+                                <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center">
+                                    <span class="font-display font-extrabold text-2xl text-gold-400">VIII</span>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-300 border border-gold-400/30">
+                                Lab Komputer
+                            </span>
+                        </div>
+
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2 group-hover:text-gold-300 transition-colors">
+                            Kelas VIII
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed">
+                            Sesi Serentak Lab • 08.00 – 09.00 WIB • 11 Mata Pelajaran Terjadwal
+                        </p>
+
+                        <div class="p-3.5 rounded-2xl bg-navy-950/75 border border-white/10 space-y-2 mb-6 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Waktu Ujian</span>
+                                <span class="font-mono font-bold text-gold-300">08.00 – 09.00 WIB</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Mata Pelajaran</span>
+                                <span class="font-bold text-white">11 Mapel Terjadwal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-gold-300 via-gold-400 to-amber-500 hover:from-gold-200 hover:to-gold-400 text-navy-950 font-extrabold text-sm shadow-lg shadow-gold-500/25 flex items-center justify-center gap-2 transition-all">
+                        <span>Buka Mapel Kelas VIII</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- KARTU KELAS IX (Lab Komputer • 08.00 - 09.00 WIB • 10 Mapel) -->
+                <div onclick="openGradeView('IX')" class="tilt-card glass-panel rounded-3xl p-6 sm:p-8 cursor-pointer group relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-indigo-500/20 blur-2xl group-hover:bg-indigo-400/30 transition-all"></div>
+
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-400 via-purple-500 to-indigoRoyal-800 p-[1.5px] icon-3d-badge group-hover:scale-110 transition-transform">
+                                <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center">
+                                    <span class="font-display font-extrabold text-2xl text-indigo-300">IX</span>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                                Lab Komputer
+                            </span>
+                        </div>
+
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2 group-hover:text-indigo-300 transition-colors">
+                            Kelas IX
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed">
+                            Sesi Serentak Lab • 08.00 – 09.00 WIB • 10 Mata Pelajaran Terjadwal
+                        </p>
+
+                        <div class="p-3.5 rounded-2xl bg-navy-950/75 border border-white/10 space-y-2 mb-6 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Waktu Ujian</span>
+                                <span class="font-mono font-bold text-indigo-300">08.00 – 09.00 WIB</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Mata Pelajaran</span>
+                                <span class="font-bold text-white">10 Mapel Terjadwal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition-all">
+                        <span>Buka Mapel Kelas IX</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Info Pengaturan Waktu Serentak Lab Komputer -->
+            <div class="mt-12 max-w-6xl mx-auto glass-panel rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-l-4 border-l-cyan-400">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center shrink-0 text-cyan-300">
+                        <i class="fa-solid fa-computer text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base text-white">Jadwal Serentak Ruang Lab Komputer • Pukul 08.00 – 09.00 WIB</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                            Seluruh peserta di <strong>Ruang Lab Komputer</strong> (Kelas VII, VIII, dan IX) mengerjakan soal secara bersamaan pada pukul <strong>08.00 – 09.00 WIB</strong> (durasi 60 menit). Tautan ujian terkunci otomatis di luar jam tersebut.
+                        </p>
+                    </div>
+                </div>
+                <button onclick="openGradeView('VII'); setTimeout(() => document.getElementById('schedule-section').scrollIntoView({behavior:'smooth'}), 250);" class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-navy-950 font-extrabold text-xs shrink-0 transition-colors">
+                    Lihat Jadwal Lab
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ===============================================================
+             HALAMAN 2: DAFTAR 11 MATA PELAJARAN & JADWAL LAB KOMPUTER
+             =============================================================== -->
+        <section id="view-subjects" class="view-transition view-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+            <!-- Bar Navigasi Atas & Pergantian Tab Kelas Cepat -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-5 mb-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                    <button onclick="navigateHome()" class="px-4 py-2.5 rounded-xl bg-navy-950 hover:bg-indigoRoyal-950 border border-white/15 text-slate-200 hover:text-cyan-300 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Beranda Utama</span>
+                    </button>
+
+                    <div class="h-7 w-[1px] bg-white/10 hidden sm:block"></div>
+
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 block">
+                            Ruang Lab Komputer • Pukul 08.00 – 09.00 WIB
+                        </span>
+                        <h2 id="selected-grade-heading" class="font-display text-xl sm:text-2xl font-extrabold text-white">
+                            Mata Pelajaran Lab Komputer - Kelas VII
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Tab Pergantian Kelas Cepat -->
+                <div class="flex items-center gap-1.5 p-1.5 rounded-2xl bg-navy-950 border border-white/10 self-start lg:self-auto">
+                    <button onclick="openGradeView('VII')" id="tab-grade-VII" class="grade-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+                        Kelas VII
+                    </button>
+                    <button onclick="openGradeView('VIII')" id="tab-grade-VIII" class="grade-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+                        Kelas VIII
+                    </button>
+                    <button onclick="openGradeView('IX')" id="tab-grade-IX" class="grade-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+                        Kelas IX
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pencarian Cepat & Filter Hari -->
+            <div class="space-y-3 mb-7">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-display text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-desktop text-cyan-400"></i>
+                            <span>Daftar 11 Mata Pelajaran (Lab Komputer)</span>
+                        </h3>
+                        <p class="text-xs text-slate-300 mt-0.5">
+                            Semua jenjang di Lab Komputer terjadwal serentak pukul <strong>08.00 – 09.00 WIB</strong>. Tombol <strong>Buka Ujian</strong> aktif otomatis saat jadwal berlangsung.
+                        </p>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="relative w-full sm:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="subject-search-input" oninput="filterSubjects()" placeholder="Cari mata pelajaran..." class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-navy-950/90 border border-white/15 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-500">
+                    </div>
+                </div>
+
+                <!-- Filter Hari (1 Des - 11 Des 2026) -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+                    <button onclick="setDayFilter('ALL')" id="day-filter-ALL" class="day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-400 text-navy-950 shrink-0 transition-all">
+                        Semua Hari (11)
+                    </button>
+                    <button onclick="setDayFilter('Selasa, 1 Des')" id="day-filter-Selasa, 1 Des" class="day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/80 text-slate-300 border border-white/10 shrink-0 transition-all">
+                        Selasa, 1 Des
+                    </button>
+                    <button onclick="setDayFilter('Rabu, 2 Des')" id="day-filter-Rabu, 2 Des" class="day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/80 text-slate-300 border border-white/10 shrink-0 transition-all">
+                        Rabu, 2 Des
+                    </button>
+                    <button onclick="setDayFilter('Kamis, 3 Des')" id="day-filter-Kamis, 3 Des" class="day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/80 text-slate-300 border border-white/10 shrink-0 transition-all">
+                        Kamis, 3 Des
+                    </button>
+                    <button onclick="setDayFilter('Jumat, 4 Des')" id="day-filter-Jumat, 4 Des" class="day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/80 text-slate-300 border border-white/10 shrink-0 transition-all">
+                        Jumat, 4 Des
+                    </button>
+                    <button onclick="setDayFilter('Sabtu, 5 Des')" id="day-filter-Sabtu, 5 Des" class="day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/80 text-slate-300 border border-white/10 shrink-0 transition-all">
+                        Sabtu, 5 Des
+                    </button>
+                    <button onclick="setDayFilter('Senin, 7 Des')" id="day-filter-Senin, 7 Des" class="day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/80 text-slate-300 border border-white/10 shrink-0 transition-all">
+                        Senin, 7 Des
+                    </button>
+                    <button onclick="setDayFilter('Selasa, 8 Des')" id="day-filter-Selasa, 8 Des" class="day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/80 text-slate-300 border border-white/10 shrink-0 transition-all">
+                        Selasa, 8 Des
+                    </button>
+                    <button onclick="setDayFilter('Rabu, 9 Des')" id="day-filter-Rabu, 9 Des" class="day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/80 text-slate-300 border border-white/10 shrink-0 transition-all">
+                        Rabu, 9 Des
+                    </button>
+                    <button onclick="setDayFilter('Kamis, 10 Des')" id="day-filter-Kamis, 10 Des" class="day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/80 text-slate-300 border border-white/10 shrink-0 transition-all">
+                        Kamis, 10 Des
+                    </button>
+                    <button onclick="setDayFilter('Jumat, 11 Des')" id="day-filter-Jumat, 11 Des" class="day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/80 text-slate-300 border border-white/10 shrink-0 transition-all">
+                        Jumat, 11 Des
+                    </button>
+                </div>
+            </div>
+
+            <!-- GRID 11 MATA PELAJARAN -->
+            <div id="subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-16">
+                <!-- Kartu 11 mata pelajaran dirender dinamis via JS -->
+            </div>
+
+
+            <!-- ===============================================================
+                 BAGIAN 3: JADWAL & WAKTU UJIAN LAB KOMPUTER
+                 =============================================================== -->
+            <div id="schedule-section" class="pt-10 border-t border-white/10 space-y-7">
+                
+                <!-- Header & Countdown Real-Time -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold mb-2">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span>JADWAL RESMI RUANG LAB KOMPUTER</span>
+                        </span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+                            Jadwal & Waktu Ujian Lab Komputer
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            Periode <strong>1 Desember – 11 Desember 2026</strong> • Waktu Serentak: <strong>08.00 – 09.00 WIB</strong> (Kelas VII, VIII & IX)
+                        </p>
+                    </div>
+
+                    <!-- Countdown & Jam Live Server -->
+                    <div class="glass-panel px-5 py-3.5 rounded-2xl border border-cyan-400/35 flex flex-wrap items-center gap-4">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">Jam Server WIB</span>
+                            <span id="schedule-live-clock" class="font-mono text-sm sm:text-base font-extrabold text-white">00:00:00 WIB</span>
+                        </div>
+                        <div class="h-8 w-[1px] bg-white/10"></div>
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider font-bold text-gold-300 block">Countdown 1 Des 2026 (08.00 WIB)</span>
+                            <span id="schedule-countdown" class="font-mono text-sm sm:text-base font-extrabold text-gold-400">00h 00j 00m 00d</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Kartu Ringkasan Sesi Serentak Lab Komputer -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-panel rounded-2xl p-4 border-l-4 border-l-cyan-400">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 block">Sesi Lab • Kelas VII</span>
+                        <p class="font-mono text-base sm:text-lg font-extrabold text-white mt-1">08.00 – 09.00 WIB</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Durasi 60 Menit • Serentak</p>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-4 border-l-4 border-l-gold-400">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gold-300 block">Sesi Lab • Kelas VIII</span>
+                        <p class="font-mono text-base sm:text-lg font-extrabold text-white mt-1">08.00 – 09.00 WIB</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Durasi 60 Menit • Serentak</p>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-4 border-l-4 border-l-indigo-400">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block">Sesi Lab • Kelas IX</span>
+                        <p class="font-mono text-base sm:text-lg font-extrabold text-white mt-1">08.00 – 09.00 WIB</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Durasi 60 Menit • Serentak</p>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-4 border-l-4 border-l-emerald-400">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block">Lokasi Khusus</span>
+                        <p class="font-display text-sm sm:text-base font-extrabold text-white mt-1">Ruang Lab Komputer</p>
+                        <p class="text-xs text-slate-400 mt-0.5">SMP Negeri 2 Kualasimpang</p>
+                    </div>
+                </div>
+
+                <!-- Tabel Jadwal Lengkap (1 Desember - 11 Desember 2026) -->
+                <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                    <div class="p-4 sm:p-5 bg-navy-950/75 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-display font-bold text-sm sm:text-base text-white">
+                            Tabel Jadwal Lab Komputer — <span id="table-active-grade" class="text-cyan-300">Kelas VII</span>
+                        </h4>
+                        <span class="text-xs text-cyan-300 font-semibold flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock"></i> Serentak 08.00 – 09.00 WIB • Durasi 60 Menit
+                        </span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-navy-950/90 border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400 font-bold">
+                                    <th class="py-3.5 px-4 sm:px-5">Hari & Tanggal</th>
+                                    <th class="py-3.5 px-4 sm:px-5">Mata Pelajaran</th>
+                                    <th class="py-3.5 px-4 sm:px-5">Sesi & Waktu</th>
+                                    <th class="py-3.5 px-4 sm:px-5 text-right">Aksi Ujian</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedule-table-body" class="divide-y divide-white/5 text-xs sm:text-sm">
+                                <!-- Baris jadwal dirender dinamis via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 border-t border-white/10 bg-navy-950/90 backdrop-blur-md mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-desktop text-cyan-400"></i>
+                <span>&copy; 2026 <strong class="text-slate-200">SMP Negeri 2 Kualasimpang</strong> • Tahun Pelajaran 2026/2027</span>
+            </div>
+            <div class="text-cyan-300 font-medium">
+                Portal Ujian Ruang Lab Komputer • Pukul 08.00 – 09.00 WIB
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ==================== MODAL KONFIRMASI BUKA UJIAN ==================== -->
+    <div id="verification-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md">
+        <div id="verification-modal-box" class="glass-panel bg-navy-900/95 border border-cyan-400/40 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative transform scale-95 opacity-0 transition-all duration-200 max-h-[92vh] overflow-y-auto">
+            
+            <!-- Tombol Tutup -->
+            <button onclick="closeVerificationModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Header Modal -->
+            <div class="flex items-center gap-3.5 mb-5 pr-8">
+                <div id="modal-icon-container" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-300 to-indigoRoyal-800 p-[1.5px] icon-3d-badge shrink-0">
+                    <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center text-cyan-300 text-xl">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                </div>
+                <div>
+                    <span id="modal-grade-session-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-[11px] font-bold mb-1">
+                        Kelas VII • Lab Komputer
+                    </span>
+                    <h3 id="modal-subject-name" class="font-display text-lg sm:text-xl font-extrabold text-white leading-snug">
+                        Pendidikan Agama Islam dan Budi Pekerti
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Detail Jadwal Ujian -->
+            <div class="p-4 rounded-2xl bg-navy-950/85 border border-white/10 space-y-2.5 mb-5 text-xs">
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-400">Jenjang Kelas</span>
+                    <span id="modal-detail-grade" class="font-bold text-white">Kelas VII</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-400">Hari & Tanggal</span>
+                    <span id="modal-detail-date" class="font-bold text-gold-300">Selasa, 1 Desember 2026</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-400">Waktu Sesi Lab</span>
+                    <span id="modal-detail-time" class="font-mono font-bold text-cyan-300">Sesi Lab (08.00 - 09.00 WIB)</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-400">Lokasi Ujian</span>
+                    <span class="font-semibold text-slate-200">Ruang Lab Komputer</span>
+                </div>
+            </div>
+
+            <!-- Input Token Ujian (Terisi Otomatis) & Tombol Utama 'Buka Ujian Sekarang' -->
+            <div class="space-y-3.5">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="modal-token-input" class="text-xs font-bold text-slate-300">Token Ruang Lab</label>
+                        <span class="text-[11px] font-semibold text-emerald-400">
+                            <i class="fa-solid fa-circle-check mr-1"></i>Terisi Otomatis
+                        </span>
+                    </div>
+                    <input type="text" id="modal-token-input" value="SMPN2KS26" placeholder="SMPN2KS26" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 focus:border-cyan-400 focus:outline-none text-center font-mono text-sm font-bold tracking-widest uppercase text-cyan-300">
+                    <p id="modal-token-error" class="hidden text-xs text-rose-400 mt-1.5">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i> Token tidak valid. Gunakan token <strong>SMPN2KS26</strong>.
+                    </p>
+                </div>
+
+                <a id="modal-direct-open-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="return handleOpenExamClick(event)" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-navy-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 transition-all">
+                    <span>Buka Ujian Sekarang</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-alert" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel bg-navy-950/95 border border-cyan-400/40 rounded-2xl p-4 shadow-2xl flex items-center gap-3 max-w-sm">
+            <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-up-right-from-square text-base"></i>
+            </div>
+            <div>
+                <h5 id="toast-title" class="text-xs sm:text-sm font-bold text-white">Membuka Lembar Ujian</h5>
+                <p id="toast-desc" class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Silakan kerjakan soal dengan teliti.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== JAVASCRIPT DATA & LOGIKA ==================== -->
+    <script>
+        // Data 11 Mata Pelajaran & Tautan Google Forms Resmi SMP Negeri 2 Kualasimpang
+        // Khusus Ruang Lab Komputer: Waktu pelaksanaan serentak 08.00 - 09.00 WIB untuk Kelas VII, VIII, dan IX
+        const examSubjectsData = [
+            {
+                id: 1,
+                name: "Pendidikan Agama Islam dan Budi Pekerti",
+                shortName: "PAI & Budi Pekerti",
+                code: "PAI-01",
+                dateISO: "2026-12-01",
+                dayFilterKey: "Selasa, 1 Des",
+                fullDate: "Selasa, 1 Desember 2026",
+                icon: "fa-solid fa-mosque",
+                gradient: "from-emerald-400 to-teal-600",
+                accentText: "text-emerald-300",
+                grades: {
+                    IX: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/EhsLzxCjrL7CJZMMA" },
+                    VIII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/AYZKb2j9YAxUWT749" },
+                    VII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/vxsPPAnkS4r6RAUa8" }
+                }
+            },
+            {
+                id: 2,
+                name: "Pendidikan Pancasila dan Kewarganegaraan (PKN)",
+                shortName: "PKN",
+                code: "PKN-02",
+                dateISO: "2026-12-02",
+                dayFilterKey: "Rabu, 2 Des",
+                fullDate: "Rabu, 2 Desember 2026",
+                icon: "fa-solid fa-scale-balanced",
+                gradient: "from-rose-400 to-red-600",
+                accentText: "text-rose-300",
+                grades: {
+                    IX: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/rVPx9ipXuSbtuoYu5" },
+                    VIII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/qxFJCN1ypYMQPQg87" },
+                    VII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/gwS8fAwd8ocZTMbx7" }
+                }
+            },
+            {
+                id: 3,
+                name: "Bahasa Indonesia",
+                shortName: "Bahasa Indonesia",
+                code: "BIN-03",
+                dateISO: "2026-12-03",
+                dayFilterKey: "Kamis, 3 Des",
+                fullDate: "Kamis, 3 Desember 2026",
+                icon: "fa-solid fa-book-bookmark",
+                gradient: "from-gold-300 to-amber-600",
+                accentText: "text-gold-300",
+                grades: {
+                    IX: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/UeoNwnEU7VeTCkBr7" },
+                    VIII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/qrsRDg9D5XwQXYWT9" },
+                    VII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/xcoe4FvCPgfx7E777" }
+                }
+            },
+            {
+                id: 4,
+                name: "Matematika",
+                shortName: "Matematika",
+                code: "MTK-04",
+                dateISO: "2026-12-04",
+                dayFilterKey: "Jumat, 4 Des",
+                fullDate: "Jumat, 4 Desember 2026",
+                icon: "fa-solid fa-square-root-variable",
+                gradient: "from-cyan-400 to-blue-600",
+                accentText: "text-cyan-300",
+                grades: {
+                    IX: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/FvZCKfiQHXCLeU4K8" },
+                    VIII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/2czadeiE9xF7yHxY8" },
+                    VII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/ttrDYsLjUFYPiTUd9" }
+                }
+            },
+            {
+                id: 5,
+                name: "Ilmu Pengetahuan Alam (IPA)",
+                shortName: "IPA",
+                code: "IPA-05",
+                dateISO: "2026-12-05",
+                dayFilterKey: "Sabtu, 5 Des",
+                fullDate: "Sabtu, 5 Desember 2026",
+                icon: "fa-solid fa-atom",
+                gradient: "from-teal-400 to-emerald-600",
+                accentText: "text-teal-300",
+                grades: {
+                    IX: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/4Mu9x9b1xRANavZi7" },
+                    VIII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/rKxddWPfpBJmRfTq7" },
+                    VII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/U4T76nYp9V67d2xLA" }
+                }
+            },
+            {
+                id: 6,
+                name: "Ilmu Pengetahuan Sosial (IPS)",
+                shortName: "IPS",
+                code: "IPS-06",
+                dateISO: "2026-12-07",
+                dayFilterKey: "Senin, 7 Des",
+                fullDate: "Senin, 7 Desember 2026",
+                icon: "fa-solid fa-earth-asia",
+                gradient: "from-orange-400 to-amber-600",
+                accentText: "text-orange-300",
+                grades: {
+                    IX: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/U5BMZrVRBEWnGoGP9" },
+                    VIII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/8tmKssQodQsDaaBo8" },
+                    VII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/D5c657CfhQn3M2BM9" }
+                }
+            },
+            {
+                id: 7,
+                name: "Bahasa Inggris",
+                shortName: "Bahasa Inggris",
+                code: "ING-07",
+                dateISO: "2026-12-08",
+                dayFilterKey: "Selasa, 8 Des",
+                fullDate: "Selasa, 8 Desember 2026",
+                icon: "fa-solid fa-language",
+                gradient: "from-indigo-400 to-violet-600",
+                accentText: "text-indigo-300",
+                grades: {
+                    IX: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/6vduLX1oWeQCoLaG7" },
+                    VIII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/WZTAF5zxva5R5qfNA" },
+                    VII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/1uYEEmKsmdGVq43T9" }
+                }
+            },
+            {
+                id: 8,
+                name: "Seni Budaya",
+                shortName: "Seni Budaya",
+                code: "SBD-08",
+                dateISO: "2026-12-10",
+                dayFilterKey: "Kamis, 10 Des",
+                fullDate: "Kamis, 10 Desember 2026",
+                icon: "fa-solid fa-palette",
+                gradient: "from-fuchsia-400 to-pink-600",
+                accentText: "text-fuchsia-300",
+                grades: {
+                    IX: { session: "Tidak Dijadwalkan", time: "-", link: null, note: "Tidak Ada Jadwal Mapel Ini di Kelas IX" },
+                    VIII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/yJ29TM2wV9NjRA7R8" },
+                    VII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/HCXANrEGPVnpXHcr9" }
+                }
+            },
+            {
+                id: 9,
+                name: "Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)",
+                shortName: "Penjas (PJOK)",
+                code: "PJK-09",
+                dateISO: "2026-12-09",
+                dayFilterKey: "Rabu, 9 Des",
+                fullDate: "Rabu, 9 Desember 2026",
+                icon: "fa-solid fa-person-running",
+                gradient: "from-lime-400 to-green-600",
+                accentText: "text-lime-300",
+                grades: {
+                    IX: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/c39eFdBkqcutRC8x9" },
+                    VIII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/6asjqzXV5e4HACGh9" },
+                    VII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/1x6wYVngVvHp4mG27" }
+                }
+            },
+            {
+                id: 10,
+                name: "Prakarya",
+                shortName: "Prakarya",
+                code: "PKY-10",
+                dateISO: "2026-12-10",
+                dayFilterKey: "Kamis, 10 Des",
+                fullDate: "Kamis, 10 Desember 2026",
+                icon: "fa-solid fa-compass-drafting",
+                gradient: "from-yellow-300 to-amber-600",
+                accentText: "text-yellow-300",
+                grades: {
+                    IX: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/LtUR8PrQUxsnhBdt9" },
+                    VIII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/xy6oX4Udvko45JAc7" },
+                    VII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/7vxF81Pima4N227C9" }
+                }
+            },
+            {
+                id: 11,
+                name: "Informatika",
+                shortName: "Informatika",
+                code: "INF-11",
+                dateISO: "2026-12-11",
+                dayFilterKey: "Jumat, 11 Des",
+                fullDate: "Jumat, 11 Desember 2026",
+                icon: "fa-solid fa-laptop-code",
+                gradient: "from-sky-400 to-cyan-600",
+                accentText: "text-sky-300",
+                grades: {
+                    IX: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/2hjMffHKw5Y8erdF9" },
+                    VIII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/eapiPizmZsTRye6F7" },
+                    VII: { session: "Sesi Lab", time: "08.00 - 09.00 WIB", startTime: "08:00:00", endTime: "09:00:00", link: "https://forms.gle/WSWTf1vgP5jLM6Zv5" }
+                }
+            }
+        ];
+
+        // Urutan kronologis untuk Tabel Jadwal (1 Des - 11 Des 2026)
+        const chronologicalOrderIds = [1, 2, 3, 4, 5, 6, 7, 9, 10, 8, 11];
+
+        let currentGrade = 'VII';
+        let currentDayFilter = 'ALL';
+        let activeModalData = null;
+        let lastScheduleFingerprint = '';
+
+        // Evaluasi Status Penguncian Jadwal Real-Time (WIB / UTC+7) -> Serentak 08:00 - 09:00 WIB
+        function evaluateExamScheduleStatus(subj, grade) {
+            const gradeInfo = subj.grades[grade];
+            if (!gradeInfo || !gradeInfo.link) {
+                return {
+                    state: 'unscheduled',
+                    label: 'Tidak Dijadwalkan',
+                    buttonText: gradeInfo?.note || 'Tidak Dijadwalkan',
+                    isOpen: false
+                };
+            }
+
+            const nowMs = Date.now();
+            const startMs = new Date(`${subj.dateISO}T${gradeInfo.startTime}+07:00`).getTime();
+            const endMs = new Date(`${subj.dateISO}T${gradeInfo.endTime}+07:00`).getTime();
+
+            if (nowMs < startMs) {
+                return {
+                    state: 'locked',
+                    label: 'Terkunci (Belum Dimulai)',
+                    buttonText: `Terkunci • Buka ${subj.dayFilterKey}, 08.00 WIB`,
+                    isOpen: false
+                };
+            }
+
+            if (nowMs > endMs) {
+                return {
+                    state: 'finished',
+                    label: 'Selesai • Ditutup',
+                    buttonText: 'Waktu Ujian Berakhir',
+                    isOpen: false
+                };
+            }
+
+            return {
+                state: 'active',
+                label: 'Berlangsung • Terbuka',
+                buttonText: 'Buka Ujian',
+                isOpen: true
+            };
+        }
+
+        function computeScheduleFingerprint(grade) {
+            return examSubjectsData.map(s => `${s.id}:${evaluateExamScheduleStatus(s, grade).state}`).join('|');
+        }
+
+        // Navigasi ke Halaman Mata Pelajaran & Jadwal
+        function openGradeView(grade) {
+            currentGrade = grade;
+
+            document.getElementById('selected-grade-heading').textContent = `Mata Pelajaran Lab Komputer - Kelas ${grade}`;
+            document.getElementById('table-active-grade').textContent = `Kelas ${grade}`;
+
+            document.querySelectorAll('.grade-tab-btn').forEach(btn => {
+                btn.className = 'grade-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition-all';
+            });
+            const activeTab = document.getElementById(`tab-grade-${grade}`);
+            if (activeTab) {
+                activeTab.className = 'grade-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-400 text-navy-950 shadow-md transition-all';
+            }
+
+            document.getElementById('subject-search-input').value = '';
+            setDayFilter('ALL');
+            renderScheduleTable();
+
+            const homeView = document.getElementById('view-home');
+            const subjectsView = document.getElementById('view-subjects');
+
+            homeView.classList.remove('view-visible');
+            homeView.classList.add('view-hidden');
+
+            setTimeout(() => {
+                subjectsView.classList.remove('view-hidden');
+                subjectsView.classList.add('view-visible');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 130);
+        }
+
+        // Navigasi Kembali ke Beranda Utama
+        function navigateHome() {
+            const homeView = document.getElementById('view-home');
+            const subjectsView = document.getElementById('view-subjects');
+
+            subjectsView.classList.remove('view-visible');
+            subjectsView.classList.add('view-hidden');
+
+            setTimeout(() => {
+                homeView.classList.remove('view-hidden');
+                homeView.classList.add('view-visible');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 130);
+        }
+
+        // Filter Hari pada Halaman Mata Pelajaran
+        function setDayFilter(dayKey) {
+            currentDayFilter = dayKey;
+            document.querySelectorAll('.day-filter-btn').forEach(btn => {
+                btn.className = 'day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/80 text-slate-300 border border-white/10 shrink-0 transition-all';
+            });
+            const activeBtn = document.getElementById(`day-filter-${dayKey}`);
+            if (activeBtn) {
+                activeBtn.className = 'day-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-400 text-navy-950 shrink-0 transition-all';
+            }
+            filterSubjects();
+        }
+
+        // Filter Pencarian & Render Grid 11 Mata Pelajaran
+        function filterSubjects() {
+            const query = document.getElementById('subject-search-input').value.toLowerCase().trim();
+            const filtered = examSubjectsData.filter(subj => {
+                const matchText = subj.name.toLowerCase().includes(query) ||
+                    subj.shortName.toLowerCase().includes(query) ||
+                    subj.code.toLowerCase().includes(query);
+                const matchDay = currentDayFilter === 'ALL' || subj.dayFilterKey === currentDayFilter;
+                return matchText && matchDay;
+            });
+
+            renderSubjectsGrid(filtered);
+        }
+
+        function renderSubjectsGrid(list) {
+            const grid = document.getElementById('subjects-grid');
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-panel rounded-3xl p-8 text-center">
+                        <i class="fa-solid fa-folder-open text-3xl text-slate-500 mb-3"></i>
+                        <p class="font-bold text-white">Mata pelajaran tidak ditemukan</p>
+                        <p class="text-xs text-slate-400 mt-1">Coba kata kunci pencarian lain atau pilih "Semua Hari".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach(subj => {
+                const gradeInfo = subj.grades[currentGrade];
+                const lockStatus = evaluateExamScheduleStatus(subj, currentGrade);
+
+                let statusBadge = '';
+                let cardBorderClass = '';
+                let actionHtml = '';
+
+                if (lockStatus.state === 'active') {
+                    statusBadge = `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> ${lockStatus.label}
+                        </span>`;
+                    cardBorderClass = 'border-emerald-400/45 shadow-lg shadow-emerald-500/10 cursor-pointer';
+                    actionHtml = `
+                        <button type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all">
+                            <span>Buka Ujian</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>`;
+                } else if (lockStatus.state === 'locked') {
+                    statusBadge = `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                            <i class="fa-solid fa-lock text-[10px]"></i> ${lockStatus.label}
+                        </span>`;
+                    cardBorderClass = 'opacity-90';
+                    actionHtml = `
+                        <button type="button" disabled class="w-full py-3 px-3 rounded-xl bg-navy-950/90 border border-amber-400/25 text-amber-300/90 font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 cursor-not-allowed">
+                            <i class="fa-solid fa-lock text-[11px]"></i>
+                            <span>${lockStatus.buttonText}</span>
+                        </button>`;
+                } else if (lockStatus.state === 'finished') {
+                    statusBadge = `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30">
+                            <i class="fa-solid fa-lock text-[10px]"></i> ${lockStatus.label}
+                        </span>`;
+                    cardBorderClass = 'opacity-75';
+                    actionHtml = `
+                        <button type="button" disabled class="w-full py-3 px-4 rounded-xl bg-navy-950/90 border border-white/10 text-slate-400 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-not-allowed">
+                            <i class="fa-solid fa-circle-xmark text-[11px]"></i>
+                            <span>${lockStatus.buttonText}</span>
+                        </button>`;
+                } else {
+                    statusBadge = `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800/80 text-slate-400 border border-white/10">
+                            ${lockStatus.label}
+                        </span>`;
+                    cardBorderClass = 'opacity-70';
+                    actionHtml = `
+                        <div class="w-full py-3 px-4 rounded-xl bg-navy-950/80 border border-white/10 text-slate-400 font-semibold text-xs text-center cursor-not-allowed">
+                            ${lockStatus.buttonText}
+                        </div>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = `tilt-card glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden group ${cardBorderClass}`;
+                if (lockStatus.isOpen) {
+                    card.onclick = () => openVerificationModal(subj.id);
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${subj.gradient} p-[1.5px] icon-3d-badge shrink-0 ${lockStatus.isOpen ? 'group-hover:scale-110' : ''} transition-transform">
+                                <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center">
+                                    <i class="${subj.icon} ${subj.accentText} text-lg"></i>
+                                </div>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <span class="font-mono text-[11px] font-semibold text-slate-400 tracking-wider">
+                            ${subj.code} • LAB KELAS ${currentGrade}
+                        </span>
+                        <h4 class="font-display text-base sm:text-lg font-extrabold text-white mt-0.5 leading-snug ${lockStatus.isOpen ? 'group-hover:text-cyan-300' : ''} transition-colors">
+                            ${subj.name}
+                        </h4>
+
+                        <div class="mt-4 mb-5 p-3 rounded-2xl bg-navy-950/75 border border-white/10 text-xs text-slate-300 space-y-1.5">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-regular fa-calendar text-gold-400 w-3.5"></i>
+                                <span>${subj.fullDate}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-regular fa-clock text-cyan-400 w-3.5"></i>
+                                <span>${gradeInfo.link ? `${gradeInfo.session} (${gradeInfo.time})` : gradeInfo.note}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${actionHtml}
+                `;
+
+                grid.appendChild(card);
+            });
+
+            initTiltEffect();
+        }
+
+        // Render Tabel Jadwal Lengkap (1 Desember - 11 Desember 2026)
+        function renderScheduleTable() {
+            const tbody = document.getElementById('schedule-table-body');
+            tbody.innerHTML = '';
+
+            chronologicalOrderIds.forEach(id => {
+                const subj = examSubjectsData.find(s => s.id === id);
+                if (!subj) return;
+
+                const gradeInfo = subj.grades[currentGrade];
+                const lockStatus = evaluateExamScheduleStatus(subj, currentGrade);
+
+                let actionCellHtml = '';
+                if (lockStatus.state === 'active') {
+                    actionCellHtml = `
+                        <button type="button" onclick="openVerificationModal(${subj.id})" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-navy-950 font-extrabold text-xs inline-flex items-center gap-1.5 shadow-md shadow-cyan-500/20 transition-all">
+                            <span>Buka Ujian</span>
+                            <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+                        </button>`;
+                } else if (lockStatus.state === 'locked') {
+                    actionCellHtml = `
+                        <span class="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-amber-300 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-not-allowed">
+                            <i class="fa-solid fa-lock text-[10px]"></i> Terkunci • Pukul 08.00 WIB
+                        </span>`;
+                } else if (lockStatus.state === 'finished') {
+                    actionCellHtml = `
+                        <span class="px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-400/25 text-rose-300 text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-not-allowed">
+                            <i class="fa-solid fa-lock text-[10px]"></i> Selesai • Ditutup
+                        </span>`;
+                } else {
+                    actionCellHtml = `
+                        <span class="px-3 py-1.5 rounded-xl bg-white/5 text-slate-400 text-[11px] font-medium inline-block">
+                            Tidak Dijadwalkan
+                        </span>`;
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-white/[0.03] transition-colors';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 sm:px-5 font-bold text-white whitespace-nowrap">
+                        ${subj.fullDate}
+                    </td>
+                    <td class="py-3.5 px-4 sm:px-5 font-semibold text-cyan-300">
+                        ${subj.name}
+                    </td>
+                    <td class="py-3.5 px-4 sm:px-5 whitespace-nowrap">
+                        ${gradeInfo.link
+                            ? `<span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-bold text-xs mr-1.5">${gradeInfo.session}</span>
+                               <span class="font-mono text-slate-200 text-xs">${gradeInfo.time}</span>`
+                            : `<span class="text-slate-400 italic text-xs">${gradeInfo.note}</span>`
+                        }
+                    </td>
+                    <td class="py-3.5 px-4 sm:px-5 text-right whitespace-nowrap">
+                        ${actionCellHtml}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Modal Konfirmasi Buka Ujian
+        function openVerificationModal(subjectId) {
+            const subj = examSubjectsData.find(s => s.id === subjectId);
+            if (!subj) return;
+
+            const gradeInfo = subj.grades[currentGrade];
+            const lockStatus = evaluateExamScheduleStatus(subj, currentGrade);
+
+            if (!lockStatus.isOpen || !gradeInfo || !gradeInfo.link) {
+                showToast('Tautan Ujian Terkunci', lockStatus.buttonText);
+                return;
+            }
+
+            activeModalData = { subj, gradeInfo };
+
+            document.getElementById('modal-grade-session-badge').textContent = `Kelas ${currentGrade} • Lab Komputer`;
+            document.getElementById('modal-subject-name').textContent = subj.name;
+            document.getElementById('modal-detail-grade').textContent = `Kelas ${currentGrade}`;
+            document.getElementById('modal-detail-date').textContent = subj.fullDate;
+            document.getElementById('modal-detail-time').textContent = `${gradeInfo.session} (${gradeInfo.time})`;
+            document.getElementById('modal-direct-open-btn').href = gradeInfo.link;
+
+            document.getElementById('modal-icon-container').innerHTML = `
+                <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center ${subj.accentText} text-xl">
+                    <i class="${subj.icon}"></i>
+                </div>
+            `;
+
+            document.getElementById('modal-token-input').value = 'SMPN2KS26';
+            document.getElementById('modal-token-error').classList.add('hidden');
+
+            const modal = document.getElementById('verification-modal');
+            const box = document.getElementById('verification-modal-box');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            setTimeout(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+                box.classList.add('scale-100', 'opacity-100');
+            }, 20);
+        }
+
+        function closeVerificationModal() {
+            const modal = document.getElementById('verification-modal');
+            const box = document.getElementById('verification-modal-box');
+            box.classList.remove('scale-100', 'opacity-100');
+            box.classList.add('scale-95', 'opacity-0');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 180);
+        }
+
+        function handleOpenExamClick(e) {
+            const token = document.getElementById('modal-token-input').value.trim().toUpperCase();
+            const errEl = document.getElementById('modal-token-error');
+
+            if (token !== 'SMPN2KS26') {
+                e.preventDefault();
+                errEl.classList.remove('hidden');
+                return false;
+            }
+
+            if (activeModalData) {
+                const recheck = evaluateExamScheduleStatus(activeModalData.subj, currentGrade);
+                if (!recheck.isOpen) {
+                    e.preventDefault();
+                    closeVerificationModal();
+                    filterSubjects();
+                    renderScheduleTable();
+                    showToast('Akses Ditutup', recheck.buttonText);
+                    return false;
+                }
+                errEl.classList.add('hidden');
+                showToast('Membuka Lembar Ujian Lab', `${activeModalData.subj.shortName} - Kelas ${currentGrade}`);
+            }
+            return true;
+        }
+
+        function showToast(title, desc) {
+            const toast = document.getElementById('toast-alert');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3800);
+        }
+
+        // Efek 3D Tilt Interaktif saat Hover
+        function initTiltEffect() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    if (window.innerWidth < 768) return;
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -5;
+                    const rotateY = ((x - centerX) / centerX) * 5;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+        }
+
+        // Jam Digital Real-Time WIB & Countdown menuju 1 Desember 2026 Pukul 08.00 WIB
+        function startClocksAndCountdown() {
+            const targetExamDate = new Date('2026-12-01T08:00:00+07:00').getTime();
+
+            function update() {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('id-ID', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                }).replace(/\./g, ':');
+
+                const dateStr = now.toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+
+                const navClock = document.getElementById('nav-live-clock');
+                const homeClock = document.getElementById('home-live-clock');
+                const homeDate = document.getElementById('home-live-date');
+                const schedClock = document.getElementById('schedule-live-clock');
+
+                if (navClock) navClock.textContent = `${timeStr} WIB`;
+                if (homeClock) homeClock.textContent = `${timeStr} WIB`;
+                if (homeDate) homeDate.textContent = dateStr;
+                if (schedClock) schedClock.textContent = `${timeStr} WIB`;
+
+                // Otomatis perbarui status kunci kartu & tabel jadwal jika berganti jam
+                const subjectView = document.getElementById('view-subjects');
+                if (subjectView && subjectView.classList.contains('view-visible')) {
+                    const currentFp = computeScheduleFingerprint(currentGrade);
+                    if (currentFp !== lastScheduleFingerprint) {
+                        lastScheduleFingerprint = currentFp;
+                        filterSubjects();
+                        renderScheduleTable();
+                    }
+                }
+
+                // Hitung mundur menuju 1 Desember 2026 pukul 08.00 WIB
+                const diff = targetExamDate - now.getTime();
+                let countdownLabel = 'Periode Ujian Berlangsung';
+
+                if (diff > 0) {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                    const mins = Math.floor((diff / (1000 * 60)) % 60);
+                    const secs = Math.floor((diff / 1000) % 60);
+                    countdownLabel = `${days}h ${String(hours).padStart(2, '0')}j ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}d`;
+                }
+
+                const homeCd = document.getElementById('home-countdown');
+                const schedCd = document.getElementById('schedule-countdown');
+                if (homeCd) homeCd.textContent = countdownLabel;
+                if (schedCd) schedCd.textContent = countdownLabel;
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initTiltEffect();
+            startClocksAndCountdown();
+        });
+    </script>
+</body>
+</html>
